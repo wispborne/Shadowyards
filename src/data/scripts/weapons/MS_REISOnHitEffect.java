@@ -53,7 +53,8 @@ public class MS_REISOnHitEffect implements OnHitEffectPlugin {
             
             if ((shieldHit || ship.getVariant().getHullMods().contains("tem_latticeshield") && ((!ShadowyardsModPlugin.templarsExist || TEM_LatticeShield.shieldLevel(ship) > 0f) || !ship.getVariant().getHullMods().contains("tem_latticeshield")))) {            
                 //in here we set up a curve for dealing with the odds of a REIS hit piercing shields to disable engines
-                if (MathUtils.getRandomNumberInRange(0, 1) < (0.15 + ship.getFluxLevel())) {
+                // The int overload of getRandomNumberInRange returns only 0 or 1.
+                if (Math.random() < (0.15 + ship.getFluxLevel())) {
                     for (ShipEngineControllerAPI.ShipEngineAPI e : shipEngines) {
                         if (e.isDisabled() == false) {
                             Vector2f eLoc = e.getLocation();

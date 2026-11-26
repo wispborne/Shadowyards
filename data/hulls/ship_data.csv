@@ -79,4 +79,4 @@ Star Fortress,ms_station3_core,Star Fortress,,ms_drone_station,400,160000,2400,1
 ,ms_module_armour,Station Armour,,,1,17500,4000,0,2500,100,0,0,0,0,0,3,6,1000,NONE,,0,0,0,,,0,0,0,0,1,0,,500000,,1,,,0,0,"UNBOARDABLE, HIDE_IN_CODEX",,,1,2,3,,45415
 ,ms_module_lance,Heavy Weapon Battery,,,1,10000,1500,12000,10000,400,1000,,0,0,0,10,10,240,FRONT,,240,0.3,0.8,,,0,0,0,0,1,0,,500000,,1,,,0,0,"UNBOARDABLE, HIDE_IN_CODEX",,,1,2,2,,2070
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Upelluri,ms_upelluri,,,ms_fighterdrones,,3000,500,3500,,600,90,0,250,400,300,60,90,200,FRONT,,360,0.3,0.8,,,1,1,,,,,,,,,,,,,,,,0.4,2,2,,7
+Upelluri,ms_upelluri,,,ms_fighterdrones,,3000,500,3500,,600,90,0,250,400,300,60,90,200,FRONT,,360,0.3,0.8,,,1,1,,,,,,,,,,,,,"UNBOARDABLE, HIDE_IN_CODEX",no_dealer,,0.4,2,2,,7

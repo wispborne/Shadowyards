@@ -79,6 +79,8 @@ public class MS_fluxLockArmor extends BaseHullMod {
             }
         } else {
             MOD.remove(ship);
+            ship.getMutableStats().getHullDamageTakenMult().unmodify("fluxLock");
+            ship.getMutableStats().getArmorDamageTakenMult().unmodify("fluxLock");
         }
     }
     

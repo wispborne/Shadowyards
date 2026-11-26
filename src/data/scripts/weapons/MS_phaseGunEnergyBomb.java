@@ -218,6 +218,8 @@ public class MS_phaseGunEnergyBomb implements EveryFrameWeaponEffectPlugin, OnFi
         }
         
         iter = phaseBombProjectiles.iterator();
+        // Each explode call deals full area damage, so a bomb explodes once.
+        projectiles:
         while (iter.hasNext()) {
             DamagingProjectileAPI proj = iter.next();
             Vector2f loc = proj.getLocation();
@@ -227,8 +229,14 @@ public class MS_phaseGunEnergyBomb implements EveryFrameWeaponEffectPlugin, OnFi
                 bombs.add(proj);
             }*/
 
+            if (DO_NOT_EXPLODE.contains(proj)) {
+                continue;
+            }
+
             if (proj.isFading() && (Math.random() < 0.5)) {
+                DO_NOT_EXPLODE.add(proj);
                 MS_phaseGunEnergyBomb.phaseBombExplode(proj, loc, engine);
+                continue;
             }
 
             List<CombatEntityAPI> toCheck = new LinkedList<>();
@@ -258,7 +266,7 @@ public class MS_phaseGunEnergyBomb implements EveryFrameWeaponEffectPlugin, OnFi
                     {
                         DO_NOT_EXPLODE.add(proj);
                         MS_phaseGunEnergyBomb.phaseBombExplode(proj, loc, engine);
-                        break;
+                        continue projectiles;
                     }
                 }
 
@@ -283,6 +291,7 @@ public class MS_phaseGunEnergyBomb implements EveryFrameWeaponEffectPlugin, OnFi
                 {
                     DO_NOT_EXPLODE.add(proj);
                     MS_phaseGunEnergyBomb.phaseBombExplode(proj, loc, engine);
+                    continue projectiles;
                 }
             }
             if (proj.isFading() && !DO_NOT_EXPLODE.contains(proj))

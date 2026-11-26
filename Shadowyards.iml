@@ -16,6 +16,17 @@
         <SOURCES />
       </library>
     </orderEntry>
+    <orderEntry type="module-library">
+      <library name="PatchLibAPI">
+        <CLASSES>
+          <root url="jar://$STARSECTOR_INSTALL_DIR$/mods/! PatchLib ! -1.1.2/jars/PatchLibAPI.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES>
+          <root url="jar://$STARSECTOR_INSTALL_DIR$/mods/! PatchLib ! -1.1.2/jars/PatchLibAPI.jar!/" />
+        </SOURCES>
+      </library>
+    </orderEntry>
     <orderEntry type="library" name="starfarer-api" level="project" />
     <orderEntry type="library" name="Nexerelin" level="project" />
     <orderEntry type="library" name="jars-MagicLib" level="project" />

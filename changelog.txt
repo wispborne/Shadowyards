@@ -1,3 +1,49 @@
+Wisp 008
+- 0.98.5a-RC9 recompile/info update.
+- Fixed a crash when the Derazho Object detonated near a projectile created by a script (explosions, other mods).
+- Charge Cycler's bonus now shows in the refit screen and in mods like TMI. Combat is unchanged.
+- Fixed the Upelluri station drone and the Dromedary drone wing being offered by black market dealers.
+- Removed two unused weapon entries that caused errors in the game log (ms_instantFlak, ms_2wave).
+- Fixed a crash when a Tartarus, Lobatus or Charybdis (boss) with Shield Shunt was deployed.
+- Fixed a crash when a Scylla or Shamash had Converted Hangar fitted. The hullmod is now removed with a warning instead.
+- Fixed CEPC weapons, Chaingang and Ghostfire adding a new effect plugin every frame for each shot.
+- Ghostfire homing is back to its old strength, and its shots no longer change speed when they turn.
+- Fixed the fighter swap script keeping every fleet it touched in the save. Old saves are cleaned up on load. The Shikome swap chance is now 90% instead of 50%.
+- Targeting Jammer no longer leaves enemies with reduced sight range after it turns off.
+- Fighter Control Relay now gives fighters +33% damage, matching its status text, instead of about +1%. Its beam range bonus now ends when it turns off.
+- Wolf Pack now counts only nearby pack mates on the ship's side. Destroyed pack mates no longer count.
+- Detector Grid (Minos) no longer removes ECCM bonuses from other sources, such as the ECCM Package, when it turns off.
+- Redwings fleets now get the +15% max CR bonus from the Redwings package.
+- The AI now uses Detector Grid (Minos).
+- The AI now uses the Targeting Jammer (Semele, Potnia).
+- Fixed a crash when an AI Clade with Shield Shunt saw incoming fire.
+- The AI no longer fires the REIS (Elysium, Shamash) at ships behind it, or through allies.
+- The AI no longer fires the TAG (Belet-Seri) at targets it isn't facing.
+- Fixed Splinter rockets pushing the ship they chase when they can't catch it.
+- Lock Drive (Mimir) no longer removes damage reductions from skills and other hullmods when it ends.
+- Siege Mode no longer leaves its -20% ballistic flux cost on after it turns off.
+- Overdrive now cuts beam flux cost by 20% instead of raising it by 80%.
+- Flux Lock Armor's damage reduction now ends when venting ends instead of lasting until the next vent.
+- Defense Matrix (Eir) no longer slows shield turning while it charges up.
+- Fixed the Shamash phase bomb exploding once for every enemy in its fuse range.
+- Derazho Object sparks now detonate near enemies once armed.
+- The REIS engine EMP chance is now 15% plus the target's flux level, instead of at least 50%.
+- Fixed Modular Fabricators returning two copies of its installed item when it is removed.
+- Redwings Command no longer leaves its patrol bonus on a market after it is removed or when a non-SRA faction owns it.
+- Radiation Absorbers no longer leave Theramin's hazard reduction behind after they are removed.
+- Hostile SRA fleets now use the right greeting for their strength. A fleeing patrol no longer acts like the stronger side.
+- Fixed "20%%" and "25% percent" in the Wolfpack Systems, Phase Anchor Interface and Cramped Deck descriptions, and Charge Cycler showing 14% instead of 15%.
+- Stampede! mission: the buffalo keep respawning after a campaign has been loaded in the same session.
+- Nexerelin: fixed an SRA "Trade (large)" starting fleet that didn't show because of a wrong variant id.
+- Lock Drive (Mimir) now cuts hull and armor damage taken by 50% while active, as its description says, instead of raising it by 0.5%.
+- The AI now turns on the Targeting Jammer with 3 or more enemies in range, not only exactly 3, and turns it off at 1 or fewer or at high flux.
+- The mercenary start now shows in the SRA start menu (curly quotes in its tooltip hid it) and charges its monthly debt.
+- The SRA starts no longer remove Ancyra's local resources submarket.
+- Blackcap descriptions now match the missile counts: the fighter launcher holds 2 and slowly reloads, the rotary launcher carries 16 and the pod carries 32.
+- Lock Drive (Mimir) and Lock Drive (Short) used from a standstill now slide the way the ship faces instead of toward the map centre. Fixed a crash when this happened at the exact centre.
+- Heavy Industry and Orbital Works use their vanilla data again, including build times (120 and 150 days) and disrupt danger.
+- Modular Fabricators and Heavy Industry still can't share a market, now including stations. With PatchLib installed (optional), this works without replacing the Heavy Industry plugin, for better compatibility with other mods. Without PatchLib, Shadowyards replaces the plugin unless another mod already has. Heavy Industry needs Population again, as in vanilla.
+
 Wisp 007
 - Fixed campaign music being the same song over and over.
     - If you use Audio Plus, you would not be affected by the bug.

@@ -36,6 +36,7 @@ import data.scripts.hullmods.TEM_LatticeShield;
 
 import data.scripts.world.SHIGen;
 import data.scripts.world.MS_industryAdder;
+import data.campaign.econ.industries.MS_HeavyIndustryBlock;
 
 public class ShadowyardsModPlugin extends BaseModPlugin {
 
@@ -87,6 +88,11 @@ public class ShadowyardsModPlugin extends BaseModPlugin {
             }
         } catch (NoClassDefFoundError ex) {
         }
+    }
+    
+    @Override
+    public void onGameLoad(boolean newGame) {
+        MS_HeavyIndustryBlock.setup();
     }
     
     @Override

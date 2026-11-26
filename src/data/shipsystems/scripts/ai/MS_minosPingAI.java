@@ -26,6 +26,7 @@ public class MS_minosPingAI implements ShipSystemAIScript {
     public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
         this.ship = ship;
         this.system = system;
+        this.engine = engine;
     }
     
     @Override
@@ -55,14 +56,14 @@ public class MS_minosPingAI implements ShipSystemAIScript {
             float enemyECM = 0f;
             
             for (ShipAPI friend : friends) {
-                if (!friend.isHulk() || !friend.isFighter()) {
+                if (!friend.isHulk() && !friend.isFighter()) {
                     totalFriends += 1f;
                     allyECM += friend.getMutableStats().getEccmChance().base;
                 }
             }
             
             for (ShipAPI enemy : enemies) {
-                if (!enemy.isHulk() || !enemy.isFighter()) {
+                if (!enemy.isHulk() && !enemy.isFighter()) {
                     enemyECM += enemy.getMutableStats().getEccmChance().base;
                 }
             }

@@ -69,7 +69,7 @@ public class MS_woopDrive extends BaseShipSystemScript {
                 ship.getEngineController().isDecelerating();
                 
                 float speed = ship.getVelocity().length();
-                if (speed < 300f) {
+                if (speed < 300f && speed > 0.1f) {
                     ship.getVelocity().normalise();
                     ship.getVelocity().scale(stats.getMaxSpeed().modified);
                 }
@@ -92,7 +92,7 @@ public class MS_woopDrive extends BaseShipSystemScript {
                 float speed = ship.getVelocity().length();
                 if ( speed <= 0.1f ) {
                     //point the ships vector behind it
-                    ship.getVelocity().set(VectorUtils.getDirectionalVector(ship.getLocation(), dir)).scale(stats.getMaxSpeed().modified);
+                    ship.getVelocity().set(dir);
                 }
                 if (speed < 300f) {
                     ship.getVelocity().normalise();

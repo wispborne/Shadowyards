@@ -27,7 +27,12 @@ public class MS_siegemodeAI implements ShipSystemAIScript {
         this.system = system;
         this.flags = flags;
         // technically it'd make sense to have these vary with "do I have extended shields?" as well, but careful testing indicates that I think this is good enough.
-        if (ship.getShield().getType() == ShieldAPI.ShieldType.FRONT) {
+        // Shield Shunt removes the shield, so getShield() can be null.
+        if (ship.getShield() == null) {
+            siegeModeTrigger = 999f;
+            siegeModeTriggerMin = 999f;
+            siegeModeTriggerMax = 0f;
+        } else if (ship.getShield().getType() == ShieldAPI.ShieldType.FRONT) {
             siegeModeTrigger = 265f;
             siegeModeTriggerMin = 120f;
             siegeModeTriggerMax = 240f;
@@ -45,6 +50,10 @@ public class MS_siegemodeAI implements ShipSystemAIScript {
     @Override
     public void advance(float amount, Vector2f missileDangerDir, Vector2f collisionDangerDir, ShipAPI target) {
         boolean shieldExtensionNeeded = false;
+        if (ship.getShield() == null) { // no shield (Shield Shunt): siege mode can't help
+            deactivateSystem();
+            return;
+        }
         if (ship.getShield().getActiveArc() > siegeModeTrigger) { // if shields haven't unfolded enough, then siege mode can't help.
             float facing = ship.getShield().getFacing(); // note that this is absolute facing, and thus works just fine with both front & omni shields
             if (missileDangerDir != null) {

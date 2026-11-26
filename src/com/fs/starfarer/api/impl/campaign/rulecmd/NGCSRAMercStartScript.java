@@ -19,14 +19,11 @@ public class NGCSRAMercStartScript extends BaseCommandPlugin {
             return false;
         }
         CharacterCreationData data = (CharacterCreationData) memoryMap.get(MemKeys.LOCAL).get("$characterData");
-        final MemoryAPI memory = memoryMap.get(MemKeys.LOCAL);
 
         data.addScript(new Script() {
             @Override
             public void run() {
                 FactionAPI player = Global.getSector().getFaction("player");
-                       
-		boolean merc = memory.getBoolean("$ngcSRAMercSelected");
                 
                 player.setRelationship(Factions.INDEPENDENT,0.15f);
                 
@@ -40,9 +37,8 @@ public class NGCSRAMercStartScript extends BaseCommandPlugin {
                 player.setRelationship("nullorder",-1f);
                 player.setRelationship("blade_breakers",-1f);
                 
-                if (merc) {
-                    SRAMercDebt sraMercDebt = new SRAMercDebt();
-                }
+                // Only the mercenary start runs this command.
+                new SRAMercDebt();
             }
         });
         return true;

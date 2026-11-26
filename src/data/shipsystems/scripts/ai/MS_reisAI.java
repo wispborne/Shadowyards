@@ -10,6 +10,7 @@ import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import java.util.List;
 import org.lazywizard.lazylib.MathUtils;
+import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lazywizard.lazylib.combat.CombatUtils;
 import org.lwjgl.util.vector.Vector2f;
@@ -70,7 +71,7 @@ public class MS_reisAI implements ShipSystemAIScript {
                 List<ShipAPI> nearbyShips = CombatUtils.getShipsWithinRange(ship.getLocation(), 800f);
                 for (ShipAPI drive : nearbyShips) {
                     //don't bother picking off fighters with this, ignore the dead
-                    if (drive.isFighter() || drive.isHulk()) {
+                    if (drive.isFighter() || drive.isHulk() || drive.getOwner() == ship.getOwner()) {
                         continue;
                     }
                     
@@ -78,19 +79,30 @@ public class MS_reisAI implements ShipSystemAIScript {
                     
                     Vector2f ahead = new Vector2f(loc).translate(drive.getVelocity().getX() * LOOK_AHEAD_TIME,
                             drive.getVelocity().getY() * LOOK_AHEAD_TIME);
-                    
+                    float distance = MathUtils.getDistance(ahead, w.getLocation());
+
+                    if (distance >= 600f || w.distanceFromArc(ahead) > 0f) {
+                        continue;
+                    }
+
                     //don't shoot your allies!
-                    allyBlock = drive.getOwner() == ship.getOwner()
-                            && MathUtils.getShortestRotation(w.getArcFacing(), Vector2f.angle(w.getLocation(), ahead)) < 10f
-                            && MathUtils.getDistance(ahead, w.getLocation()) < 600f;
+                    float bearing = VectorUtils.getAngle(w.getLocation(), ahead);
+                    allyBlock = false;
+                    for (ShipAPI ally : nearbyShips) {
+                        if (ally == ship || ally.isFighter() || ally.isHulk() || ally.getOwner() != ship.getOwner()) {
+                            continue;
+                        }
+                        if (MathUtils.getDistance(ally.getLocation(), w.getLocation()) < distance
+                                && Math.abs(MathUtils.getShortestRotation(bearing, VectorUtils.getAngle(w.getLocation(), ally.getLocation()))) < 10f) {
+                            allyBlock = true;
+                        }
+                    }
 
                     List<ShipEngineAPI> shipEngines = drive.getEngineController().getShipEngines();
                     for (ShipEngineAPI shipEngine : shipEngines) {
                         /*So we determine if we can hit the target; if we can, the engines aren't already disabled,
                         and we aren't blocked by a friendly ship fire the system*/
-                        if (drive.getOwner() != ship.getOwner() && shipEngine.isDisabled() == false 
-                                && MathUtils.getShortestRotation(w.getArcFacing(), Vector2f.angle(w.getLocation(), ahead)) < 10f
-                                && MathUtils.getDistance(ahead, w.getLocation()) < 600f && !allyBlock) {
+                        if (shipEngine.isDisabled() == false && !allyBlock) {
                             shouldUseSystem = true;
                         }
                     }

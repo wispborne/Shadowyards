@@ -129,7 +129,8 @@ public class MS_tagAI implements ShipSystemAIScript {
                 if (track !=null && ship.getLocation() != null) {
                     priority = MathUtils.getRandomNumberInRange(0.3f, 0.6f);
                 }
-                float angle = MathUtils.getShortestRotation(ship.getFacing(), Vector2f.angle(ship.getLocation(), tracking.getLocation()));
+                // Bearing to the target in world angles; Vector2f.angle() is not a bearing, and the rotation is signed.
+                float angle = Math.abs(MathUtils.getShortestRotation(ship.getFacing(), VectorUtils.getAngle(ship.getLocation(), tracking.getLocation())));
                 ShieldAPI shield = tracking.getShield();
                 FluxTrackerAPI fluxer = tracking.getFluxTracker();
                 

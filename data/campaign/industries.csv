@@ -38,7 +38,3 @@ fleetName:Star Fortress
 
 Must be reduced before invasions or bombardment can be attempted.",2030,
 ,,,,,,,,,,,,,,
-heavyindustry,Heavy Industry,100,60,,12,,orbitalworks,"heavyindustry, uses_blueprints, industry, industrial",,graphics/icons/industry/heavy_industry.png,data.campaign.econ.industries.MS_heavyIndustryChecker,"Centralized manufacturing infrastructure for production of heavy industrial equipment, supplies, and weapons. Also capable of producing barely-spaceworthy starships; a nanoforge can be installed to improve production quality.",1600,
-orbitalworks,Orbital Works,60,60,,12,heavyindustry,,"heavyindustry, uses_blueprints, industry, industrial",,graphics/icons/industry/orbital_works.png,data.campaign.econ.industries.MS_heavyIndustryChecker,"Centralized manufacturing infrastructure for production of heavy industrial equipment, supplies, and weapons. Also capable of producing barely-spaceworthy starships; a nanoforge can be installed to improve production quality.
-
-Upgraded with an orbital component that further facilitates ship construction, resulting in fewer manufacturing defects.",1700,

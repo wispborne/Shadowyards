@@ -22,7 +22,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Personalities;
 import com.fs.starfarer.api.impl.campaign.ids.Ranks;
 import com.fs.starfarer.api.impl.campaign.ids.Skills;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
-import com.fs.starfarer.api.impl.campaign.ids.Submarkets;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.tutorial.RogueMinerMiscFleetManager;
 import com.fs.starfarer.api.impl.campaign.tutorial.TutorialLeashAssignmentAI;
@@ -111,8 +110,9 @@ public class NGCSRABaseStartingScript extends BaseCommandPlugin {
 		
 		relay.getMemoryWithoutUpdate().unset(MemFlags.OBJECTIVE_NON_FUNCTIONAL);
 		
-		ancyra.getMarket().removeSubmarket(Submarkets.LOCAL_RESOURCES);
-		
+		// Copied from vanilla's TutorialMissionIntel.endGalatiaPortionOfMission(), which keeps Ancyra's local resources:
+		// removing them leaves their supply bonuses active.
+
 		Global.getSector().getEconomy().addMarket(ancyra.getMarket(), false);
 		Global.getSector().getEconomy().addMarket(derinkuyu.getMarket(), false);
 		

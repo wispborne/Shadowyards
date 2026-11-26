@@ -50,8 +50,9 @@ public class EndlessRespawn extends BaseEveryFrameCombatPlugin {
             return;
         }
 
-        //Here we're checking to make sure we're in a Campaign mission context; if not, halt!
-        if (Global.getSector().getPlayerFleet() != null) {
+        //Global.getSector() still holds the last campaign after quitting to the title screen, so it can't tell us
+        //whether this is the mission.
+        if (!engine.isMission()) {
             return;
         }
 

@@ -51,6 +51,7 @@ public class MS_siegemode extends BaseShipSystemScript {
         stats.getTurnAcceleration().unmodify(id);
         stats.getEnergyWeaponRangeBonus().unmodify(id);
         stats.getEnergyWeaponFluxCostMod().unmodify(id);
+        stats.getBallisticWeaponFluxCostMod().unmodify(id);
         stats.getZeroFluxSpeedBoost().unmodify(id);
         stats.getShieldAbsorptionMult().unmodify(id);
     }

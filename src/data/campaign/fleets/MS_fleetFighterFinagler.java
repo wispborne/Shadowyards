@@ -54,6 +54,14 @@ public class MS_fleetFighterFinagler implements EveryFrameScript {
             return;
         }
 
+        // The list is saved with the game, so drop fleets that no longer exist.
+        for (java.util.Iterator<CampaignFleetAPI> it = finagledFleets.iterator(); it.hasNext(); ) {
+            CampaignFleetAPI old = it.next();
+            if (old == null || !old.isAlive() || old.isExpired() || old.getContainingLocation() == null) {
+                it.remove();
+            }
+        }
+
         // loop through all the fleets around
         for (CampaignFleetAPI fleet : Global.getSector().getCurrentLocation().getFleets()) {
 
@@ -98,12 +106,12 @@ public class MS_fleetFighterFinagler implements EveryFrameScript {
                     }
 
                     // loop through all its flight decks
-                    for (int i = 0; i <= member.getNumFlightDecks(); i++) {
+                    for (int i = 0; i < member.getNumFlightDecks(); i++) {
 
                         // count shikome wings
                         // this used to be a thing where we'd add a count for max number of wings
                         // but instead we just do a flat 90% chance to replace them with some less over the top fighter
-                        if (FIND_WING.equals(variant.getWingId(i)) && MathUtils.getRandomNumberInRange(0, 1) < 0.9f) {
+                        if (FIND_WING.equals(variant.getWingId(i)) && MathUtils.getRandomNumberInRange(0f, 1f) < 0.9f) {
                             //count++;
                             variant.setWingId(i, REPLACE_WING);
                         }

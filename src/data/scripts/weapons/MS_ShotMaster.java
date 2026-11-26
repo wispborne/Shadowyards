@@ -6,9 +6,16 @@ import com.fs.starfarer.api.combat.EveryFrameWeaponEffectPlugin;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import data.scripts.plugins.MS_PulsePopperPlugin;
 import data.scripts.weapons.MS_ghostFireHandler;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.Set;
 import org.lazywizard.lazylib.combat.CombatUtils;
 
 public class MS_ShotMaster implements EveryFrameWeaponEffectPlugin {
+
+    // Projectiles that already have their plugin.
+    private final Set<DamagingProjectileAPI> handled = Collections.newSetFromMap(new IdentityHashMap<DamagingProjectileAPI, Boolean>());
 
     @Override
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon) {
@@ -19,13 +26,20 @@ public class MS_ShotMaster implements EveryFrameWeaponEffectPlugin {
             return;
         }
 
+        for (Iterator<DamagingProjectileAPI> it = handled.iterator(); it.hasNext(); ) {
+            if (!engine.isEntityInPlay(it.next())) it.remove();
+        }
+
         for (DamagingProjectileAPI proj : CombatUtils.getProjectilesWithinRange(weapon.getLocation(), 400f)) {
-            onFire(proj, weapon, engine);
+            if (proj.getWeapon() == weapon && !handled.contains(proj)) {
+                onFire(proj, weapon, engine);
+            }
         }
     }
 
     public void onFire(DamagingProjectileAPI proj, WeaponAPI weapon, CombatEngineAPI engine) {
         if (proj.getWeapon() == weapon && engine.isEntityInPlay(proj) && !proj.didDamage()) {
+            handled.add(proj);
             String spec = proj.getProjectileSpecId();
             switch (spec) {
                 case "ms_mcepc_blast":

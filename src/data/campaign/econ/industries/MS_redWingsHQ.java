@@ -99,6 +99,10 @@ public class MS_redWingsHQ extends BaseIndustry implements RouteFleetSpawner, Fl
 		
 	MemoryAPI memory = market.getMemoryWithoutUpdate();
 	Misc.setFlagWithReason(memory, MemFlags.MARKET_PATROL, getModId(), false, -1);
+
+	market.getStats().getDynamic().getMod(Stats.PATROL_NUM_LIGHT_MOD).unmodifyFlat(getModId());
+	market.getStats().getDynamic().getMod(Stats.PATROL_NUM_MEDIUM_MOD).unmodifyFlat(getModId());
+	market.getStats().getDynamic().getMod(Stats.PATROL_NUM_HEAVY_MOD).unmodifyFlat(getModId());
 	//Misc.setFlagWithReason(memory, MemFlags.MARKET_MILITARY, getModId(), false, -1);
 		
 	unmodifyStabilityWithBaseMod();

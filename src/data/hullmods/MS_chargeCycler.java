@@ -1,12 +1,9 @@
 package data.hullmods;
 
-import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseHullMod;
-import com.fs.starfarer.api.combat.CombatEngineAPI;
+import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
-import com.fs.starfarer.api.combat.WeaponAPI;
-import com.fs.starfarer.api.combat.WeaponAPI.WeaponType;
 
 public class MS_chargeCycler extends BaseHullMod {
     private final float RATE = 1.15f;
@@ -14,7 +11,7 @@ public class MS_chargeCycler extends BaseHullMod {
     @Override
     public String getDescriptionParam(int index, HullSize hullSize) {
 	if (index == 0) {
-            return "" + (int) ((RATE - 1) * 100);
+            return "" + Math.round((RATE - 1) * 100); // round: (RATE - 1) * 100 is 14.999998
         }
         return null;
     }
@@ -30,19 +27,8 @@ public class MS_chargeCycler extends BaseHullMod {
     }
     
     @Override
-    public void advanceInCombat(ShipAPI ship, float amount) {
-        CombatEngineAPI engine = Global.getCombatEngine();
-        if (engine.isPaused() || !ship.isAlive()) {
-            return;
-        }
-        for (WeaponAPI w : ship.getAllWeapons()) {
-            //only bother with ammo regenerators
-            
-            float reloadRate = w.getSpec().getAmmoPerSecond();
-            float nuCharge = reloadRate * RATE;
-            if (w.getType() == WeaponType.ENERGY && w.usesAmmo() && reloadRate > 0) {
-                w.getAmmoTracker().setAmmoPerSecond(nuCharge);
-            }
-        }
+    public void applyEffectsBeforeShipCreation(HullSize hullSize, MutableShipStatsAPI stats, String id) {
+        // A stat modifier shows in refit and stacks with other ammo regen bonuses.
+        stats.getEnergyAmmoRegenMult().modifyMult(id, RATE);
     }
 }

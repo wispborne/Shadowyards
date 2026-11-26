@@ -14,7 +14,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.lazywizard.lazylib.MathUtils;
-import org.lazywizard.lazylib.VectorUtils;
+import org.lwjgl.util.vector.Vector2f;
+import com.fs.starfarer.api.util.Misc;
 
 public class MS_mimirSlideDrive extends BaseShipSystemScript {
     
@@ -119,11 +120,8 @@ public class MS_mimirSlideDrive extends BaseShipSystemScript {
                             started = true;
                         }
                         float speed = ship.getVelocity().length();
-                        if (speed <= 0.1f) {
-                            ship.getVelocity().set(VectorUtils.getDirectionalVector(ship.getLocation(), ship.getVelocity()));
-                        }
                         if (speed < 900f) {
-                            ship.getVelocity().normalise();
+                            slideDirection(ship);
                             ship.getVelocity().scale(speed + amount * 3600f);
                         }
                         break;
@@ -131,15 +129,12 @@ public class MS_mimirSlideDrive extends BaseShipSystemScript {
                 case ACTIVE:
                     {
                         float speed = ship.getVelocity().length();
-                        if (speed <= 0.1f) {
-                            ship.getVelocity().set(VectorUtils.getDirectionalVector(ship.getLocation(), ship.getVelocity()));
-                        }
                         if (speed < 900f) {
-                            ship.getVelocity().normalise();
+                            slideDirection(ship);
                             ship.getVelocity().scale(speed + amount * 3600f);
                         }
-                        stats.getArmorDamageTakenMult().modifyPercent(id, 0.5f);
-                        stats.getHullDamageTakenMult().modifyPercent(id, 0.5f);
+                        stats.getArmorDamageTakenMult().modifyMult(id, 0.5f);
+                        stats.getHullDamageTakenMult().modifyMult(id, 0.5f);
                         break;
                     }
                 default:
@@ -155,6 +150,16 @@ public class MS_mimirSlideDrive extends BaseShipSystemScript {
         }
     }
     
+    /** Sets the velocity to a unit vector: the way the ship is moving, or its facing when it is stopped. */
+    private static void slideDirection(ShipAPI ship) {
+        Vector2f v = ship.getVelocity();
+        if (v.lengthSquared() <= 0.01f) {
+            v.set(Misc.getUnitVectorAtDegreeAngle(ship.getFacing()));
+        } else {
+            v.normalise();
+        }
+    }
+
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) {
 	ShipAPI ship = (ShipAPI) stats.getEntity();
@@ -173,8 +178,9 @@ public class MS_mimirSlideDrive extends BaseShipSystemScript {
             }
         }
         
-        stats.getArmorDamageTakenMult().unmodify();
-        stats.getHullDamageTakenMult().unmodify();
+        // unmodify() without an id would also remove skill and hullmod modifiers.
+        stats.getArmorDamageTakenMult().unmodify(id);
+        stats.getHullDamageTakenMult().unmodify(id);
     }
 	
     @Override
