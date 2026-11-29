@@ -5,12 +5,12 @@ $faction.neutralToPlayer","$menuState = fleetConvMain 0
 FireAll PopulateOptions","""Got you on scan, Captain and are monitoring you.  Keep your distance.""",,
 greetingSHIHostileWeaker,OpenCommLink,"$faction.id == shadow_industry
 $faction.hostileToPlayer
-$relativeStrength < 0",$ignorePlayerCommRequests = true 1,"The Yardie $personRank does a fairly admirable job of keeping their voice from trembling as $heOrShe warns, ""Whatever happens next, just know we won't forget it.""
+$entity.relativeStrength < 0",$entity.ignorePlayerCommRequests = true 1,"The Yardie $personRank does a fairly admirable job of keeping their voice from trembling as $heOrShe warns, ""Whatever happens next, just know we won't forget it.""
 OR
 The message is perfunctory. ""Damn you.""  Further hails go unanswered.",cutCommLink:Cut the comm link,
 greetingSHIHostileStronger,OpenCommLink,"$faction.id == shadow_industry
 $faction.hostileToPlayer
-$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"Cooly regarding you, the Yardie $personRank gives a wolfish grin.  ""Seems you've a fight on your hands, Captain.""
+$entity.relativeStrength >= 0",$entity.ignorePlayerCommRequests = true 1,"Cooly regarding you, the Yardie $personRank gives a wolfish grin.  ""Seems you've a fight on your hands, Captain.""
 OR
 ""Time for this game to end.""",cutCommLink:Cut the comm link,
 greetingSHIFriendly,OpenCommLink,"$faction.id == shadow_industry
@@ -24,8 +24,8 @@ OR
 The SRA fleets communique is preceded by a markedly friendly sounding electronic chirp. ""Secure codes check out; the cooperative authority sends their regards, Captain.""",,
 greetingSHIHostileWeakerDefiant,OpenCommLink,"$faction.id == shadow_industry
 $faction.hostileToPlayer
-$relativeStrength < 0
-$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"The Yardie $personRank meets your gaze levelly for a few moments, before simply nodding curtly in acknowledgement and signaling $hisOrHer crew to their stations.  The comms signal cuts out a moment later.
+$entity.relativeStrength < 0
+$entity.weakerThanPlayerButHolding",$entity.ignorePlayerCommRequests = true 1,"The Yardie $personRank meets your gaze levelly for a few moments, before simply nodding curtly in acknowledgement and signaling $hisOrHer crew to their stations.  The comms signal cuts out a moment later.
 OR
 The SRA fleet meets your call with bravado, though you're unsure if the person on the other end is the fleet leader. 
 
@@ -116,7 +116,7 @@ NGCSRAPirateStartScript
 NGCSRABaseStartingScript
 NGCDone",,,
 ,,,,,,
-ncgSRAMerc,NewGameSRAOptions,,"SetTooltip ngcSRAMerc”You are a lone mercenary captaining a Morningstar (L), a league refit of an SRA light destroyer that has been retrofitted with a plasma jets system and a number of Ballistics mounts.\n\nYour sole escorts are a wing of Thunders carried in your small fighter bay.”",,0:ngcSRAMerc:A mercenary commanding a solitary Morningstar,
+ncgSRAMerc,NewGameSRAOptions,,"SetTooltip ngcSRAMerc""You are a lone mercenary captaining a Morningstar (L), a league refit of an SRA light destroyer that has been retrofitted with a plasma jets system and a number of Ballistics mounts.\n\nYour sole escorts are a wing of Thunders carried in your small fighter bay.""",,0:ngcSRAMerc:A mercenary commanding a solitary Morningstar,
 ngcSRAMercPicked,NewGameOptionSelected,$option == ngcSRAMerc,"NGCAddShip ms_morningstar_L_EMP
 NGCAddCredits 6000
 AddTextSmall ""Some trust with independent planets across the sector"" good

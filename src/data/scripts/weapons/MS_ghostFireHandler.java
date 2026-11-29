@@ -41,7 +41,8 @@ public class MS_ghostFireHandler extends BaseEveryFrameCombatPlugin /*implements
     //90 means 90 degrees to either side, I.E. a hemisphere in front of the projectile. Values 180 and above turns off the limitation altogether
     private static final float TARGET_REACQUIRE_ANGLE = 180f;
 
-    private static final float TURN_RATE = 60f;
+    // Matches the original homing, where about 60 stacked copies of this plugin each turned 60 deg/s.
+    private static final float TURN_RATE = 850f;
     private static final float SWAY_AMOUNT_PRIMARY = 120f;
     private static final float SWAY_AMOUNT_SECONDARY = 40f;
     private static final float SWAY_PERIOD_PRIMARY = 4f;
@@ -213,8 +214,8 @@ public class MS_ghostFireHandler extends BaseEveryFrameCombatPlugin /*implements
 
                 facingSwayless += Misc.getClosestTurnDirection(facingSwayless, angleToHit) * Math.min(angleDiffAbsolute, TURN_RATE*amount);
                 proj.setFacing(facingSwayless + swayThisFrame);
-                proj.getVelocity().x = MathUtils.getPoint(new Vector2f(Misc.ZERO), proj.getVelocity().length(), facingSwayless+swayThisFrame).x;
-                proj.getVelocity().y = MathUtils.getPoint(new Vector2f(Misc.ZERO), proj.getVelocity().length(), facingSwayless+swayThisFrame).y;
+                // Compute the new velocity once: setting x first changes the length used for y.
+                proj.getVelocity().set(MathUtils.getPoint(new Vector2f(Misc.ZERO), proj.getVelocity().length(), facingSwayless+swayThisFrame));
             }
         }
     }

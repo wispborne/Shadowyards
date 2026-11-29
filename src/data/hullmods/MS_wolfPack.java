@@ -19,8 +19,6 @@ public class MS_wolfPack extends BaseHullMod {
     
     private static CombatEngineAPI engine = null;
     
-    private static final Set<ShipAPI> wolfPack = new HashSet<>();
-    
     private static final String STATIC_ID = "shadowyWolfPack";
     
     private static final String WP_ICON = "graphics/shi/icons/tactical/ms_wPackIcon.png";
@@ -42,38 +40,24 @@ public class MS_wolfPack extends BaseHullMod {
         
         if (engine != Global.getCombatEngine()) {
             engine = Global.getCombatEngine();
-            wolfPack.clear();
         }
         
         //so here we do some stuff, namely looking for other ships with the Wolf Pack hullmod in battle
         //we'll check every ship in a specified range to see if other pack members are near enough to bother tracking
         //and if they get close enough we add them to an active list
         //for each active ship in list we multiply rof and damage per shot
+        // Per ship, not static: each ship counts only pack mates on its side within range.
+        int baseMult = 0;
         if (ship.isAlive()) {
             for (ShipAPI pack : engine.getShips()) {
-                if (!pack.isAlive()) {
-                    continue;
-                }
-                if (pack == ship) {
+                if (!pack.isAlive() || pack.isHulk() || pack == ship) {
                     continue; //don't bother tracking disabled ships, ships that aren't part of the pack, and oneself
                 }
 
-                if ((pack.getOwner() == ship.getOwner() && (pack.getHullSpec().getBuiltInMods().contains(CHECK_MOD))) && (MathUtils.getDistance(ship, pack) <= (ACTIVE_CHECK))) 
-                {
-                    if (!wolfPack.contains(pack)) {
-                        wolfPack.add(pack);
-                    }
-                }
-
-                if (wolfPack.contains(pack) && ((MathUtils.getDistance(ship, pack) > (ACTIVE_CHECK)) || pack.isHulk() || !pack.isAlive())) {
-                    wolfPack.remove(pack);
+                if (pack.getOwner() == ship.getOwner() && pack.getHullSpec().getBuiltInMods().contains(CHECK_MOD) && MathUtils.getDistance(ship, pack) <= ACTIVE_CHECK) {
+                    baseMult++;
                 }
             }
-        }
-        
-        int baseMult = 0;
-        if (!wolfPack.isEmpty()) {
-            baseMult = wolfPack.size() - 1;
         }
         
         if (baseMult > 0) {
@@ -99,10 +83,7 @@ public class MS_wolfPack extends BaseHullMod {
             ship.getMutableStats().getBeamWeaponDamageMult().unmodify(STATIC_ID);
             ship.getMutableStats().getMissileWeaponDamageMult().unmodify(STATIC_ID);
         }
-        
-        if (!ship.isAlive() || engine.isCombatOver() == true) {
-            wolfPack.clear();
-        }
+
     }
     
     @Override

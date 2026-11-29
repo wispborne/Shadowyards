@@ -129,7 +129,7 @@ public class MS_woopDriveAI implements ShipSystemAIScript {
             boolean shield_on = false;
             if (ship.getShield() != null) shield_on = ship.getShield().isOn();
             if (!nearbyThreats.isEmpty() && shield_on && ship.getShield().isOn() && fluxer.getCurrFlux() >= fluxer.getMaxFlux() * 0.8f
-                    && incoming >= fluxer.getMaxFlux() * 0.2f || !nearbyThreats.isEmpty() && !shield_on && ship.getShield().isOff() && incoming >=
+                    && incoming >= fluxer.getMaxFlux() * 0.2f || !nearbyThreats.isEmpty() && !shield_on && incoming >=
                             (ship.getHitpoints() * 0.25f ) || ship.getAIFlags().hasFlag(ShipwideAIFlags.AIFlags.RUN_QUICKLY) &&
                                     !AIUtils.getNearbyEnemies(ship, RANGE_TO_CHECK).isEmpty() && clear == true)
             {

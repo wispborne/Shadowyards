@@ -66,9 +66,9 @@ public class MS_swacs extends BaseShipSystemScript {
 		if (fighter.isHulk()) continue;
 		MutableShipStatsAPI fStats = fighter.getMutableStats();
 				
-		fStats.getBallisticWeaponDamageMult().modifyPercent(id, 1f + 0.01f * DAMAGE_BOOST * effectLevel);
-		fStats.getEnergyWeaponDamageMult().modifyPercent(id, 1f + 0.01f * DAMAGE_BOOST * effectLevel);
-		fStats.getMissileWeaponDamageMult().modifyPercent(id, 1f + 0.01f * DAMAGE_BOOST * effectLevel);
+		fStats.getBallisticWeaponDamageMult().modifyPercent(id, DAMAGE_BOOST * effectLevel);
+		fStats.getEnergyWeaponDamageMult().modifyPercent(id, DAMAGE_BOOST * effectLevel);
+		fStats.getMissileWeaponDamageMult().modifyPercent(id, DAMAGE_BOOST * effectLevel);
                         
                 fStats.getAutofireAimAccuracy().modifyPercent(id, ACCURACY_BONUS);
                 fStats.getBallisticWeaponRangeBonus().modifyPercent(id, RANGE_BONUS);
@@ -142,6 +142,7 @@ public class MS_swacs extends BaseShipSystemScript {
                 fStats.getAutofireAimAccuracy().unmodify(id);
                 fStats.getBallisticWeaponRangeBonus().unmodify(id);
                 fStats.getEnergyWeaponRangeBonus().unmodify(id);
+                fStats.getBeamWeaponRangeBonus().unmodify(id);
                 fStats.getMaxSpeed().unmodify(id);
 
                 fStats.getAcceleration().unmodify(id);

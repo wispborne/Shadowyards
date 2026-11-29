@@ -9,7 +9,7 @@ msp_heckler_wing,msp_heckler_Interceptor,"interceptor3, interceptor, pirates, ra
 msp_vulgar_wing,msp_vulgar_Bomber,"bomber4, bomber, pirates, rare_bp",1,0.5,7,12,CLAW,4000,1500,400,3,BOMBER,Bomber,15,8000,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ms_wraith_wing,ms_wraith_drone,"interceptor3, drone, low, sra_aux_bp",0,,3,2,CLAW,5000,200,-300,6,INTERCEPTOR,Interceptor Drone,6,3500,,,,,,,,,,,,
-ms_dromedary_wing,ms_dromedary_drone,"support0, drone, low",0,,0,,BOX,0,200,,4,FIGHTER,Drone,10,1500,,,,,,,,,,,,
+ms_dromedary_wing,ms_dromedary_drone,"support0, drone, low, no_dealer",0,,0,,BOX,0,200,,4,FIGHTER,Drone,10,1500,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ms_hydra_wing,ms_hydra_drone,"no_drop, no_sell, high",3,,6,0,BOX,1500,300,,2,FIGHTER,Attack Drone,20,7000,,,,,,,,,,,,
 ms_loader_wing,ms_loader_drone,"no_drop, no_sell, low",0,,0,0,V,2250,400,,3,INTERCEPTOR,Drone,5,100,,,,,,,,,,,,

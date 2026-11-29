@@ -79,7 +79,7 @@
     "startShipsTradeSmall":[["ms_solidarity_Standard", "ms_belet-seri_CS", "ms_ashnan_Standard"]],
     "startShipsCombatLarge":[["ms_tartarus_Standard", "ms_morningstar_Standard", "ms_enlil_Balanced"],
         ["ms_elysium_Standard", "ms_lobatus_Standard", "ms_inanna_Strike"]],
-    "startShipsTradeLarge":[["ms_cetus_Standard", "ms_solidarity_Fast", "ms_seski_BR"],
+    "startShipsTradeLarge":[["ms_cetus_standard", "ms_solidarity_Fast", "ms_seski_BR"],
         ["ms_minos_balanced", "ms_lambent_Standard", "ms_ashnan_Fast"]],
     "startShipsCarrierSmall":[["ms_sargasso_Balanced", "ms_enlil_AF", "ms_belet-seri_CS"]],
     "startShipsCarrierLarge":[["ms_charybdis_Attack", "ms_morningstar_CS", "ms_seski_LA"]],

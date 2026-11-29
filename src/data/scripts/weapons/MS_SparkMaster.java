@@ -130,12 +130,10 @@ public class MS_SparkMaster implements EveryFrameWeaponEffectPlugin, OnFireEffec
                 
                 for (DamagingProjectileAPI pj : CombatUtils.getProjectilesWithinRange(loc, 200f)) {
                     if (!alreadyRegisteredProjectiles.contains(pj) && engine.isEntityInPlay(pj) && !pj.didDamage() && !pj.isFading()) {
-                        String id = pj.getProjectileSpecId();
-                        switch (id) {
-                            case "ms_derazhoSpark":
-                                engine.addPlugin(new MS_SparkBomber(pj));
-                                alreadyRegisteredProjectiles.add(pj);
-                                break;
+                        // Projectiles made by scripts (explosions, other mods) can have no spec id.
+                        if (SPARK_ID.equals(pj.getProjectileSpecId())) {
+                            engine.addPlugin(new MS_SparkBomber(pj));
+                            alreadyRegisteredProjectiles.add(pj);
                         }
                     }
                 }

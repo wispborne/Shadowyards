@@ -24,6 +24,7 @@ import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lazywizard.lazylib.combat.CombatUtils;
 import org.lwjgl.util.vector.Vector2f;
+import com.fs.starfarer.api.util.Misc;
 import data.scripts.util.MS_Utils;
 import java.util.Collections;
 import java.util.ListIterator;
@@ -208,11 +209,8 @@ public class MS_mimirSlideDriveAI implements ShipSystemAIScript {
             List<ShipAPI> willCrash = CombatUtils.getShipsWithinRange(shipLoc, crashRad);
             if (!willCrash.isEmpty()) {
                 if (shipDir.lengthSquared() <= 0.01f) {
-                    shipDir = VectorUtils.getDirectionalVector(shipLoc, new Vector2f(ship.getVelocity()));
-                    Vector2f.sub(shipDir, ship.getLocation(), shipDir);
-                    if (shipDir.lengthSquared() <= 0.01f) {
-                        shipDir = new Vector2f(1f, 0f);
-                    }
+                    // A stopped ship slides along its facing (MS_mimirSlideDrive.slideDirection).
+                    shipDir = Misc.getUnitVectorAtDegreeAngle(ship.getFacing());
                 }
                 shipDir.normalise();
                 shipDir.scale(crashRad);

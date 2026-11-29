@@ -1,5 +1,7 @@
 package data.hullmods;
 
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
@@ -15,8 +17,7 @@ public class MS_redwingsPackage extends BaseHullMod {
     
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        ShipAPI ship = (ShipAPI) stats.getEntity();
-        
+
         stats.getShieldDamageTakenMult().modifyMult(id, SHIELD_TANK);
         stats.getPhaseCloakActivationCostBonus().modifyMult(id, SHIELD_TANK);
         stats.getPhaseCloakUpkeepCostBonus().modifyMult(id, SHIELD_TANK);
@@ -26,10 +27,11 @@ public class MS_redwingsPackage extends BaseHullMod {
         stats.getMissileWeaponDamageMult().modifyPercent(id, DAMAGE_BOOST);
         
         //in order to represent the redwings elite status, the basic crews get a 15% CR bonus independent of officer skills
-        if (ship != null && ship.getFleetMember() != null) { 
-            if (ship.getFleetMember().getFleetData().getFleet().getId().startsWith("redwings")) {
-                stats.getMaxCombatReadiness().modifyFlat(id, MAX_CR_BONUS * 0.01f);
-            }
+        // The ship doesn't exist yet here, so use the member's fleet. Fleet ids are generated, so check its faction.
+        FleetMemberAPI member = stats.getFleetMember();
+        if (member != null && member.getFleetData() != null && member.getFleetData().getFleet() != null
+                && "redwings".equals(member.getFleetData().getFleet().getFaction().getId())) {
+            stats.getMaxCombatReadiness().modifyFlat(id, MAX_CR_BONUS * 0.01f);
         }
     }
     

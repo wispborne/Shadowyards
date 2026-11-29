@@ -192,14 +192,8 @@ public class MS_modularFac extends BaseIndustry implements IndustryItemUser {
         
         @Override
         public void notifyBeingRemoved(MarketAPI.MarketInteractionMode mode, boolean forUpgrade) {
+            // BaseIndustry.notifyBeingRemoved already returns the installed item.
             super.notifyBeingRemoved(mode, forUpgrade);
-            if (getSpecialItem() != null && !forUpgrade) {
-
-                CargoAPI cargo = getCargoForInteractionMode(mode);
-                if (cargo != null) {
-                    cargo.addSpecial(getSpecialItem(), 1);
-                }
-            }
         }
         
         @Override
@@ -247,21 +241,7 @@ public class MS_modularFac extends BaseIndustry implements IndustryItemUser {
 	public boolean isAvailableToBuild() {
             if (!super.isAvailableToBuild()) return false;
             
-            PlanetAPI planet = market.getPlanetEntity();
-            
-            boolean hasHeavy = false;
-            if (planet != null && planet.getOrbitFocus() != null && (market.hasIndustry(Industries.HEAVYINDUSTRY) ||
-                        market.hasIndustry(Industries.ORBITALWORKS))) {
-                hasHeavy = true;
-            }
-                
-            if (hasHeavy) {
-                return false;
-            } else if (!hasHeavy) {
-                return true;
-            }
-                
-            return false;
+            return !MS_HeavyIndustryBlock.hasHeavyIndustry(market);
 	}
 
 	@Override

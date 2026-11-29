@@ -60,6 +60,7 @@ public class MS_radiationAbsorbers extends BaseIndustry {
     @Override
     public void unapply() {
         super.unapply();
+        market.getHazard().unmodifyFlat(id);
         //we'll call the colony deletion here when we figure that out
     }
 

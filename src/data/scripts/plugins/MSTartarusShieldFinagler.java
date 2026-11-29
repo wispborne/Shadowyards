@@ -20,6 +20,9 @@ public class MSTartarusShieldFinagler extends BaseEveryFrameCombatPlugin {
                     ShipSystemAPI system = ship.getSystem();
                     //MutableShipStatsAPI stats = ship.getMutableStats();
                     ShieldAPI shield = ship.getShield();
+                    if (shield == null) {
+                        continue; // Shield Shunt removes the shield
+                    }
 
                     if (shield.getArc() < 360) { // this should only be true once per Tartarus deployed
                         // keep shield type, keep upkeep & efficiency (must match values in ship_data.csv), but change max arc to 360 - even if halved by omni shield emitter

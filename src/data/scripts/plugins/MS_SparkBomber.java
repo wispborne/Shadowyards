@@ -212,14 +212,15 @@ public class MS_SparkBomber extends BaseEveryFrameCombatPlugin {
         
         Vector2f loc = proj.getLocation();
             
+        // A spark explodes once: each explode call deals full area damage, so return as soon as one fires.
         if (proj.isFading() && (Math.random() < 0.5)) {
             sparkExplode(proj, loc, engine);
+            return;
         }
                     
         explode.advance(amount);
-                    
-        float lifeCounter = 0f;
-        lifeCounter += amount;
+
+        // Read the field sparkDirector() advances; a local copy lags a frame and the fuse never arms.
                     
         List<CombatEntityAPI> toCheck = new LinkedList<>();
         List<CombatEntityAPI> asteroids = CombatUtils.getAsteroidsWithinRange(loc, SPARK_CORE_SIZE);
@@ -249,6 +250,7 @@ public class MS_SparkBomber extends BaseEveryFrameCombatPlugin {
                 {
                     DO_NOT_EXPLODE.add(proj);
                     MS_phaseGunEnergyBomb.phaseBombExplode(proj, loc, engine);
+                    return;
                 }
             }
                         
@@ -273,12 +275,14 @@ public class MS_SparkBomber extends BaseEveryFrameCombatPlugin {
             {
                 DO_NOT_EXPLODE.add(proj);
                 MS_SparkBomber.sparkExplode(proj, loc, engine);
+                return;
             }
         }
         if ((proj.isFading() || proj.didDamage()) && !DO_NOT_EXPLODE.contains(proj))
         {
             DO_NOT_EXPLODE.add(proj);
             MS_SparkBomber.sparkExplode(proj, loc, engine);
+            return;
         }
         if (explode.intervalElapsed()) {
             DO_NOT_EXPLODE.add(proj);

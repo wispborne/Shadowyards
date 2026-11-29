@@ -85,7 +85,8 @@ public final class WindingRocketAI implements MissileAIPlugin, GuidedMissileAI {
                     target.getVelocity()
             );
             if (lead == null ) {
-                lead = target.getLocation(); 
+                // Copy it: the offset is added to lead below, and getLocation() is the target's position.
+                lead = new Vector2f(target.getLocation());
             }
             
             Vector2f.add(lead, offset, lead);

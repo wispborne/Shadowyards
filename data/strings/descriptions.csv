@@ -202,17 +202,17 @@ ms_blackcap_3x,WEAPON,"The Blackcap is a short ranged anti-fighter missile with 
 
 An integrated missile system produced almost exclusively by the Shadowyards Reconstruction Authority, 'revolver' style autoloader increases speed and mechanical reliability.  The missiles launched by the system are quite fast and noticeably more agile than the more ubiquitous Swarmer missile common in the sector, with a potent warhead capable of destroying or significantly damaging most fighters.
 
-This tiny version, intended for fighter use, holds only three missiles.",Anti-Fighter,,
+This tiny version, intended for fighter use, holds only two missiles, though its autoloader slowly replaces any that are fired.",Anti-Fighter,,
 ms_blackcap_6x,WEAPON,"The Blackcap is a short ranged anti-fighter missile with an excellent guidance package.
 
 An integrated missile system produced almost exclusively by the Shadowyards Reconstruction Authority, 'revolver' style autoloader increases speed and mechanical reliability.  The missiles launched by the system are quite fast and noticeably more agile than the more ubiquitous Swarmer missile common in the sector, with a potent warhead capable of destroying or significantly damaging most fighters.
 
-This version is a standard launcher system which carries 6 missiles.",Anti-Fighter,,
+This version is a standard launcher system which carries 16 missiles.",Anti-Fighter,,
 ms_blackcap_pod,WEAPON,"The Blackcap is a short ranged anti-fighter missile with an excellent guidance package.
 
 An integrated missile system produced almost exclusively by the Shadowyards Reconstruction Authority, this larger version does away with the 'Revolver' style autoloaders favored by smaller versions for a belt fed system.  The missiles launched by the system are quite fast and noticeably more agile than the more ubiquitous Swarmer missile common in the sector, with a potent warhead capable of destroying or significantly damaging most fighters.
 
-This version is a medium-sized launcher system which carries 20 missiles.",Anti-Fighter,,
+This version is a medium-sized launcher system which carries 32 missiles.",Anti-Fighter,,
 ms_shrike_rack,WEAPON,"A short-ranged tracking missile, launched from a triple-rack. Intended to bypass active defenses by virtue of overwhelming velocity.
 
 Railgun assisted kinetic penetrator.  Propulsion is very potent, but fuel supply quite short, giving almost no chance of recovery if the shot misses.  Effective primarily against shields.  It is fitted with a small explosive charge, which is set to go off when it senses it is surrounded by a targeted ships hull; while the damage to the hull is typically small, this can damage and disrupt shipboard systems.",Close Support,,

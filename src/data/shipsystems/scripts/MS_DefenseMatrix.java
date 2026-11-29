@@ -9,7 +9,7 @@ public class MS_DefenseMatrix extends BaseShipSystemScript {
     @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
         stats.getShieldDamageTakenMult().modifyMult(id, 1f - .5f * effectLevel);
-        stats.getShieldTurnRateMult().modifyMult(id, 1.2f * effectLevel);
+        stats.getShieldTurnRateMult().modifyMult(id, 1f + 0.2f * effectLevel);
         stats.getShieldUnfoldRateMult().modifyPercent(id, 200 * effectLevel);
     }
     
@@ -23,7 +23,7 @@ public class MS_DefenseMatrix extends BaseShipSystemScript {
     @Override
     public StatusData getStatusData(int index, State state, float effectLevel) {
         if (index == 0) {
-		return new StatusData("shield absorbs 5x damage", false);
+		return new StatusData("shield damage taken halved", false);
 	}
         
         return null;

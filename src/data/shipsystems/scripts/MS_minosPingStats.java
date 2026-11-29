@@ -58,14 +58,15 @@ public class MS_minosPingStats extends BaseShipSystemScript {
             receiving.clear();
         }
         
-        stats.getSightRadiusMod().unmodify();
+        // unmodify() without an id would also remove the ECCM Package and skill modifiers.
+        stats.getSightRadiusMod().unmodify(id);
         
         for (ShipAPI ship : engine.getShips()) {
             if (ship.isHulk() || ship.isFighter() || host_ship.getOwner() != ship.getOwner()) {
                     continue;
             }
             
-            ship.getMutableStats().getEccmChance().unmodify();
+            ship.getMutableStats().getEccmChance().unmodify(id);
         }
     }
     

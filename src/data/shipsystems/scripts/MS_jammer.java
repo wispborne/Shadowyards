@@ -81,6 +81,7 @@ public class MS_jammer extends BaseShipSystemScript {
                 ship.getMutableStats().getAutofireAimAccuracy().unmodify(staticID);
                 ship.getMutableStats().getBallisticWeaponRangeBonus().unmodify(staticID);
                 ship.getMutableStats().getEnergyWeaponRangeBonus().unmodify(staticID);
+                ship.getMutableStats().getSightRadiusMod().unmodify(staticID);
 
                 iter.remove();
             }

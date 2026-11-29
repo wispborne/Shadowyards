@@ -51,7 +51,7 @@ public class MS_overdriveStats extends BaseShipSystemScript {
             stats.getMissileRoFMult().modifyMult(id, mult);
             stats.getEnergyRoFMult().modifyMult(id, mult);
             stats.getEnergyWeaponFluxCostMod().modifyMult(id, FLUX_MULT);
-            stats.getBeamWeaponFluxCostMult().modifyFlat(id, FLUX_MULT);
+            stats.getBeamWeaponFluxCostMult().modifyMult(id, FLUX_MULT);
             
             if (!activeRegistry.contains(ship)) {
                 engine.addPlugin(new MS_OverheatSteam(ship));
